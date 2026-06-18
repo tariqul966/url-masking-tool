@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>URL Masker Clone</title>
+    <title>URL Masking Tool</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <style>
         /* Glassmorphism effect */
@@ -15,9 +15,10 @@
         }
     </style>
 </head>
-<body class="bg-gradient-to-tr from-indigo-500 via-purple-500 to-pink-500 min-h-screen flex flex-col items-center justify-center text-white font-sans p-4">
+<body class="bg-gradient-to-tr from-indigo-500 via-purple-500 to-pink-500 min-h-screen flex flex-col items-center justify-between text-white font-sans p-4">
 
-    <div class="w-full max-w-lg text-center flex flex-col items-center">
+    <!-- Main Content Container (Centered) -->
+    <div class="w-full max-w-lg text-center flex flex-col items-center my-auto">
         
         <div class="w-28 h-28 bg-white rounded-full flex items-center justify-center shadow-lg border-4 border-gray-800 mb-6 overflow-hidden">
             <span class="text-black font-bold text-4xl">?</span>
@@ -60,6 +61,11 @@
         </div>
     </div>
 
+    <!-- Footer Credit Section -->
+    <footer class="w-full text-center py-4 text-sm text-white/70 font-light mt-8">
+        <p>© 2026 URL Masking Tool. Created for educational analysis and demonstration purposes by Tariqul Hasan</p>
+    </footer>
+
     <script>
         function maskURL() {
             const originalUrl = document.getElementById('originalUrl').value.trim();
@@ -80,11 +86,9 @@
             const cleanOriginal = originalUrl.replace(/^(https?:\/\/)?/, '');
 
             // Constructing the URL Mask using '@' symbol
-            // Format: https://customDomain-keywords@originalUrl
             let maskedURL = `https://${customDomain}`;
             
             if (keywords) {
-                // Replace spaces or commas with hyphens for clean URL
                 const cleanKeywords = keywords.replace(/[\s,]+/g, '-');
                 maskedURL += `-${cleanKeywords}`;
             }
